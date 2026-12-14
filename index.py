@@ -10,7 +10,20 @@ clear(1)
 # Create incident function
 def create_report():
     # User input
-    number_of_incidents = int(input("Number of incidents: "))
+    while True:
+        try:
+            number_of_incidents = int(input("Number of incidents: "))
+
+            if number_of_incidents < 0:
+                print("Invalid input. Number of incidents cannot be less than 0.")
+                clear(1)
+                continue
+
+            break
+
+        except ValueError:
+            print("Invalid input. Please enter a whole number.")
+            clear(1)
 
     # Create empty list
     incidents = []
@@ -140,11 +153,24 @@ def add_incident(incidents):
     return incidents
 
 def delete_incident(incidents):
-    # Display incident choices
-    display_report(incidents)
+    while True:
+        # Display incident choices
+        display_report(incidents)
+        try:
+            incident_choice = int(input('Which incident report would you like to remove? '))
+            clear(1)
 
-    incident_choice = int(input('Which incident report would you like to remove? '))
-    
+            if incident_choice <= 0 or incident_choice > len(incidents):
+                print("Incorrect input. Please enter a whole number in range of the number of existing incidents.")
+                clear(1)
+                continue
+            
+            break
+
+        except (ValueError,TypeError):
+            print("Incorrect input. Please enter a whole number.")
+            clear(1)
+
     clear(.5)
 
     # Number incidents and remove incident by number
@@ -155,6 +181,7 @@ def delete_incident(incidents):
                 return incidents
             else:
                 print('Incorrect input. Please try again.')
+                continue
 
 
     incidents.remove(incident_choice)
